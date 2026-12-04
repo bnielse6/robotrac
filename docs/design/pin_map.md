@@ -53,7 +53,22 @@ So about 32 pins in all, before spares. `config.h` has 19 pin defines today, so 
 - **The noise-critical signals are the encoders, the sensor array and the torque sensor, and the sources are the drive motors and the drill.** If those sit far from where they are read, that is the strongest case for a node beside them (or for a bus). Fill in the Location column to see which signals have a long run.
 - **Things not in `hal.h` yet that the hardware will need:** E-stop sense, motor direction, and a second encoder. Add them to `hal.h` or `config.h` when the drive hardware is chosen.
 
-## 4. Open items
+## 4. Node split (chosen 2026-12-03)
+
+The user chose three ESP32 nodes, replacing the two-node direction of D17. The assignment below is a proposal the user agreed with in principle. Pin counts come from the tables above.
+
+| Node | Subsystems | Signals | GPIO | Notes |
+|---|---|---|---|---|
+| **A. Locomotion (gateway)** | Locomotion, plus the shared items | Drive PWM and direction, both encoders, crest array, front sensor, IMU on I2C. Shared: stack light (3), E-stop sense (1), START and RESOLVED buttons (2, proposed, not in `hal.h` yet) | 13 + 6 = 19, plus I2C | The only node with a link to the Pi (USB serial). Relays `QUERY`/`ANSWER` and `LIGHT` for the others. Tightest on pins, which drops by 4 if the array reads on I2C (P3) |
+| **B. Plate and Screw** | Plate, Screw | Plate supply sensor, tripwire, feed, push, release and clear actuators, screw supply sensor, load and clear actuators | 9 | Sequential steps that share the camera `QUERY` |
+| **C. Fastening** | Fastening | Drill drive, retract actuator and switch, torque input | 4 | The drill's noise stays on its own board and wiring |
+
+- Each node needs its own Supervisor-heartbeat watchdog so it stops its own hardware if the link dies. Optionally each node reads the E-stop sense line too (1 extra GPIO each).
+- The hardware E-stop cuts the motor and drill rail directly and depends on no node.
+- The camera stays on the Pi. B and C send `QUERY` to the Pi through node A.
+- Still open: the link between nodes (CAN with node A as gateway is the leading option), P1 (board), and the Location and Noise columns.
+
+## 5. Open items
 
 | # | Question |
 |---|---|

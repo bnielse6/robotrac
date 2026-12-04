@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1b2a41"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a8a3e"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+
+  <!-- ===== left: operator side ===== -->
+  <g stroke="#555" stroke-width="2" fill="#eeeeee">
+    <rect x="20" y="100" width="200" height="80" rx="40"/>
+    <rect x="20" y="230" width="200" height="80" rx="40"/>
+    <rect x="20" y="380" width="200" height="140" rx="36"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="120" y="135" font-size="17" font-weight="700">Start button</text>
+    <text x="120" y="158" font-size="14">+ E-stop</text>
+    <text x="120" y="265" font-size="17" font-weight="700">Stack light</text>
+    <text x="120" y="288" font-size="14">green / amber / red</text>
+    <text x="120" y="425" font-size="17" font-weight="700">Operator screen</text>
+    <text x="120" y="450" font-size="14">alerts, fault history</text>
+    <text x="120" y="470" font-size="14">live camera view</text>
+    <text x="120" y="495" font-size="14">resolve / skip spot</text>
+  </g>
+
+  <!-- ===== centre: supervisor ===== -->
+  <rect x="380" y="100" width="270" height="400" rx="14" fill="#f6f0ff" stroke="#7b4fb3" stroke-width="2"/>
+  <text x="515" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#4a2a78">Supervisor (Raspberry Pi)</text>
+  <rect x="425" y="150" width="180" height="62" rx="10" fill="#fde8e8" stroke="#b33" stroke-width="2"/>
+  <text x="515" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#222">Route map</text>
+  <text x="515" y="197" text-anchor="middle" font-size="13" fill="#222">rows, spots, distances</text>
+  <rect x="415" y="250" width="200" height="100" rx="14" fill="#1f3a5f" stroke="#0b1d33" stroke-width="2"/>
+  <text x="515" y="295" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">State machine</text>
+  <text x="515" y="318" text-anchor="middle" font-size="13" fill="#fff">tracks row and spot</text>
+  <rect x="425" y="388" width="180" height="62" rx="10" fill="#fde8e8" stroke="#b33" stroke-width="2"/>
+  <text x="515" y="415" text-anchor="middle" font-size="15" font-weight="700" fill="#222">Fault log</text>
+  <text x="515" y="435" text-anchor="middle" font-size="13" fill="#222">spot, subsystem, code</text>
+  <g stroke="#1b2a41" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="515" y1="212" x2="515" y2="248"/>
+    <line x1="515" y1="350" x2="515" y2="386"/>
+  </g>
+
+  <!-- supervisor <-> operator side -->
+  <g stroke="#1b2a41" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="220" y1="140" x2="378" y2="140"/>
+    <line x1="378" y1="270" x2="222" y2="270"/>
+    <line x1="378" y1="430" x2="222" y2="430"/>
+    <line x1="222" y1="490" x2="378" y2="490"/>
+  </g>
+  <g font-size="12" fill="#1b2a41" text-anchor="middle">
+    <text x="299" y="132">START / ESTOP</text>
+    <text x="299" y="262">LIGHT</text>
+    <text x="299" y="422">ALERT</text>
+    <text x="299" y="482">RESOLVED / SKIP_SPOT</text>
+  </g>
+
+  <!-- ===== right: subsystems ===== -->
+  <g stroke="#1f3a5f" stroke-width="2" fill="#e8f0fb">
+    <rect x="850" y="40" width="375" height="110" rx="12"/>
+    <rect x="850" y="175" width="375" height="110" rx="12"/>
+    <rect x="850" y="310" width="375" height="110" rx="12"/>
+    <rect x="850" y="445" width="375" height="110" rx="12"/>
+  </g>
+  <g fill="#fff4d6" stroke="#b58900" stroke-width="1.5">
+    <rect x="1030" y="62" width="180" height="66" rx="8"/>
+    <rect x="1030" y="197" width="180" height="66" rx="8"/>
+    <rect x="1030" y="332" width="180" height="66" rx="8"/>
+    <rect x="1030" y="467" width="180" height="66" rx="8"/>
+  </g>
+  <g fill="#1b2a41">
+    <text x="868" y="102" font-size="19" font-weight="700">Locomotion</text>
+    <text x="868" y="237" font-size="19" font-weight="700">Plate</text>
+    <text x="868" y="372" font-size="19" font-weight="700">Screw</text>
+    <text x="868" y="507" font-size="19" font-weight="700">Fastening</text>
+  </g>
+  <g font-size="13" fill="#222" text-anchor="middle">
+    <text x="1120" y="90">Crest sensors</text>
+    <text x="1120" y="108">Front sensor, encoders</text>
+    <text x="1120" y="236">Plate sensors</text>
+    <text x="1120" y="254">Tripwire</text>
+    <text x="1120" y="369">Screw sensor</text>
+    <text x="1120" y="504">Torque sensor</text>
+  </g>
+
+  <!-- supervisor <-> subsystems bus -->
+  <g stroke="#1b2a41" stroke-width="2" fill="none">
+    <line x1="780" y1="95" x2="780" y2="500"/>
+  </g>
+  <g stroke="#1b2a41" stroke-width="2" fill="none" marker-start="url(#a)" marker-end="url(#a)">
+    <line x1="652" y1="300" x2="780" y2="300"/>
+  </g>
+  <g stroke="#1b2a41" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="780" y1="95" x2="848" y2="95"/>
+    <line x1="780" y1="230" x2="848" y2="230"/>
+    <line x1="780" y1="365" x2="848" y2="365"/>
+    <line x1="780" y1="500" x2="848" y2="500"/>
+  </g>
+  <g font-size="12" fill="#1b2a41" text-anchor="middle">
+    <text x="716" y="268">CMD_START</text>
+    <text x="716" y="284">to one at a time</text>
+    <text x="716" y="322">DONE / FAULT /</text>
+    <text x="716" y="338">NEED_REFILL back</text>
+  </g>
+
+  <!-- ===== bottom: camera ===== -->
+  <rect x="850" y="595" width="375" height="95" rx="14" fill="#e6f7e9" stroke="#2a8a3e" stroke-width="2"/>
+  <text x="1037" y="627" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Live camera</text>
+  <text x="1037" y="649" text-anchor="middle" font-size="13" fill="#222">in enclosed area with steady lighting</text>
+  <text x="1037" y="669" text-anchor="middle" font-size="13" fill="#222">checks plate, screw and final photo</text>
+
+  <!-- camera -> subsystems (vision checks) -->
+  <g stroke="#2a8a3e" stroke-width="2" fill="none">
+    <polyline points="1225,642 1255,642 1255,230"/>
+  </g>
+  <g stroke="#2a8a3e" stroke-width="2" fill="none" marker-end="url(#g)">
+    <line x1="1255" y1="500" x2="1227" y2="500"/>
+    <line x1="1255" y1="365" x2="1227" y2="365"/>
+    <line x1="1255" y1="230" x2="1227" y2="230"/>
+  </g>
+  <text x="1262" y="580" font-size="12" fill="#14532d" text-anchor="middle" transform="rotate(-90 1266 580)">QUERY / ANSWER</text>
+
+  <!-- camera -> supervisor (feed alive) and operator screen (live video) -->
+  <g stroke="#2a8a3e" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#g)">
+    <polyline points="850,622 515,622 515,502"/>
+    <polyline points="850,665 120,665 120,522"/>
+  </g>
+  <g font-size="12" fill="#14532d" text-anchor="middle">
+    <text x="690" y="614">feed alive?</text>
+    <text x="480" y="657">live video</text>
+  </g>
+</svg>
